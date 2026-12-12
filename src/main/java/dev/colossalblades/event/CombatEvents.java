@@ -41,7 +41,7 @@ public final class CombatEvents {
     public static void onParry(LivingAttackEvent event) {
         if (!(event.getEntity() instanceof Player player) || !(event.getSource().getEntity() instanceof LivingEntity attacker)) return;
         if (!(player.getUseItem().getItem() instanceof GreatswordItem)) return;
-        int elapsed = player.getUseItem().getUseDuration() - player.getUseItemRemainingTicks();
+        int elapsed = player.getUseItem().getUseDuration(player) - player.getUseItemRemainingTicks();
         if (elapsed < 0 || elapsed > 8) return;
         Vec3 toAttacker = attacker.position().subtract(player.position()).normalize();
         if (player.getLookAngle().dot(toAttacker) > 0.25D) event.setCanceled(true);
