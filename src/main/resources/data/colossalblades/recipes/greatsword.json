@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    " H "
+  ],
+  "key": {
+    "B": {
+      "item": "colossalblades:sword_blade"
+    },
+    "H": {
+      "item": "colossalblades:sword_hilt"
+    }
+  },
+  "result": {
+    "id": "colossalblades:greatsword",
+    "count": 1
+  }
+}
