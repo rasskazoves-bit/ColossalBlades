@@ -15,7 +15,7 @@ public class GreatswordItem extends SwordItem {
         super(Tiers.IRON, properties.attributes(SwordItem.createAttributes(Tiers.IRON, 7, -2.8F)));
     }
     @Override public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.BLOCK; }
-    @Override public int getUseDuration(ItemStack stack) { return 72000; }
+    @Override public int getUseDuration(ItemStack stack, LivingEntity entity) { return 72000; }
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         player.startUsingItem(hand);
