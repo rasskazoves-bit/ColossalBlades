@@ -1,13 +1,13 @@
 # Colossal Blades
 
-A Minecraft Forge **1.21.1** mod adding a craftable two-handed greatsword.
+A Minecraft Forge **1.21.11** mod adding a craftable two-handed greatsword.
 
 ## Features
 - Greatsword, hilt and blade components.
 - Greatsword entity attacks are server-side checked against a 3-block distance.
 - Greatsword uses a custom damage type tagged with `bypasses_shield`.
 - Hold right-click to raise the blade. A frontal hit during the first 8 ticks is parried.
-- GitHub Actions workflow builds the mod on pushes and pull requests (JDK 21, Gradle 8.8).
+- GitHub Actions workflow builds the mod on pushes and pull requests (JDK 21, Gradle 9.6).
 
 ## Recipes
 
@@ -19,7 +19,7 @@ The greatsword can now be crafted **only from iron**:
 No recipes for wood, diamond, copper, netherite or cobblestone components are included.
 
 ## Build
-Requires JDK 21 and Gradle 8.8 installed:
+Requires JDK 21 and Gradle 9.6 installed:
 
 ```bash
 gradle build
