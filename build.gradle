@@ -1,9 +1,8 @@
 plugins {
-    id 'java'
-    id 'idea'
     id 'eclipse'
+    id 'idea'
     id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
 }
 
 version = mod_version
@@ -14,11 +13,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
     runs {
         configureEach {
-            workingDir = layout.projectDirectory.dir('run')
-            systemProperty 'forge.logging.console.level', 'debug'
-            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
             mods {
                 colossalblades {
                     source sourceSets.main
@@ -37,15 +37,12 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    minecraft.mavenizer(it)
-    maven fg.forgeMaven
-    maven fg.minecraftLibsMaven
+    maven { url = 'https://maven.minecraftforge.net/' }
     mavenCentral()
 }
 
 dependencies {
-    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
-    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 }
 
 tasks.withType(JavaCompile).configureEach {
