@@ -71,7 +71,7 @@ public final class CombatEvents {
             return;
         }
 
-        int elapsed = player.getUseItem().getUseDuration() - player.getUseItemRemainingTicks();
+        int elapsed = player.getUseItem().getUseDuration(player) - player.getUseItemRemainingTicks();
         if (elapsed < 0 || elapsed > 8) {
             return;
         }
