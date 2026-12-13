@@ -3,13 +3,40 @@
   "criteria": {
     "has_blade": {
       "trigger": "minecraft:inventory_changed",
-      "conditions": { "items": [{ "items": ["colossalblades:sword_blade"] }] }
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "colossalblades:sword_blade"
+            ]
+          }
+        ]
+      }
     },
     "has_hilt": {
       "trigger": "minecraft:inventory_changed",
-      "conditions": { "items": [{ "items": ["colossalblades:sword_hilt"] }] }
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "colossalblades:sword_hilt"
+            ]
+          }
+        ]
+      }
     }
   },
-  "requirements": [["has_blade", "has_hilt"]],
-  "rewards": { "recipes": ["colossalblades:greatsword"] }
+  "requirements": [
+    [
+      "has_blade"
+    ],
+    [
+      "has_hilt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "colossalblades:greatsword"
+    ]
+  }
 }
