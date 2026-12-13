@@ -1,6 +1,7 @@
 package dev.colossalblades;
 
 import dev.colossalblades.registry.ModItems;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -8,7 +9,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public class ColossalBlades {
     public static final String MOD_ID = "colossalblades";
 
-    public ColossalBlades(FMLJavaModLoadingContext context) {
-        ModItems.ITEMS.register(context.getModBusGroup());
+    public ColossalBlades() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModItems.ITEMS.register(modEventBus);
     }
 }
