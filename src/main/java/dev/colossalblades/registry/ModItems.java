@@ -12,18 +12,13 @@ public final class ModItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, ColossalBlades.MOD_ID);
 
     public static final RegistryObject<Item> SWORD_HILT = ITEMS.register(
-            "sword_hilt",
-            () -> new Item(new Item.Properties().setId(ITEMS.key("sword_hilt")))
+            "sword_hilt", () -> new Item(new Item.Properties())
     );
-
     public static final RegistryObject<Item> SWORD_BLADE = ITEMS.register(
-            "sword_blade",
-            () -> new Item(new Item.Properties().setId(ITEMS.key("sword_blade")))
+            "sword_blade", () -> new Item(new Item.Properties())
     );
-
     public static final RegistryObject<Item> GREATSWORD = ITEMS.register(
-            "greatsword",
-            () -> new GreatswordItem(new Item.Properties().setId(ITEMS.key("greatsword")).stacksTo(1))
+            "greatsword", () -> new GreatswordItem(new Item.Properties().stacksTo(1))
     );
 
     private ModItems() {}
