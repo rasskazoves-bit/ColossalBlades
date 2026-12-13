@@ -12,29 +12,45 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
-import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = ColossalBlades.MOD_ID)
+@Mod.EventBusSubscriber(modid = ColossalBlades.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class CombatEvents {
     private static final ResourceKey<DamageType> GREATSWORD_DAMAGE = ResourceKey.create(
             Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(ColossalBlades.MOD_ID, "greatsword")
     );
 
-    @SubscribeEvent
-    public static boolean onGreatswordAttack(AttackEntityEvent event) {
-        Player player = event.getEntity();
-        if (!(player.getMainHandItem().getItem() instanceof GreatswordItem)) return false;
+    private CombatEvents() {}
 
-        if (!(event.getTarget() instanceof LivingEntity target)) return true;
-        if (player.distanceTo(target) > 3.0F) return true;
+    @SubscribeEvent
+    public static void onGreatswordAttack(AttackEntityEvent event) {
+        Player player = event.getEntity();
+        if (!(player.getMainHandItem().getItem() instanceof GreatswordItem)) {
+            return;
+        }
+        if (!(event.getTarget() instanceof LivingEntity target)) {
+            return;
+        }
+
+        // Stop vanilla's attack path for this weapon; apply its damage exactly once below.
+        event.setCanceled(true);
+        if (player.level().isClientSide) {
+            return;
+        }
+
+        if (player.distanceTo(target) > 3.0F) {
+            return;
+        }
 
         float strength = player.getAttackStrengthScale(0.5F);
-        if (strength < 0.15F) return true;
+        if (strength < 0.15F) {
+            return;
+        }
 
-        var registry = player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
-        DamageSource source = new DamageSource(registry.getHolderOrThrow(GREATSWORD_DAMAGE), player);
+        var damageTypes = player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
+        DamageSource source = new DamageSource(damageTypes.getHolderOrThrow(GREATSWORD_DAMAGE), player);
         float damage = (float) player.getAttributeValue(
                 net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE
         ) * strength;
@@ -43,21 +59,26 @@ public final class CombatEvents {
             target.setLastHurtByPlayer(player);
             player.resetAttackStrengthTicker();
         }
-        return true;
     }
 
     @SubscribeEvent
-    public static boolean onParry(LivingAttackEvent event) {
+    public static void onParry(LivingAttackEvent event) {
         if (!(event.getEntity() instanceof Player player)
-                || !(event.getSource().getEntity() instanceof LivingEntity attacker)) return false;
-        if (!(player.getUseItem().getItem() instanceof GreatswordItem)) return false;
+                || !(event.getSource().getEntity() instanceof LivingEntity attacker)) {
+            return;
+        }
+        if (!(player.getUseItem().getItem() instanceof GreatswordItem)) {
+            return;
+        }
 
-        int elapsed = player.getUseItem().getUseDuration(player) - player.getUseItemRemainingTicks();
-        if (elapsed < 0 || elapsed > 8) return false;
+        int elapsed = player.getUseItem().getUseDuration() - player.getUseItemRemainingTicks();
+        if (elapsed < 0 || elapsed > 8) {
+            return;
+        }
 
         Vec3 toAttacker = attacker.position().subtract(player.position()).normalize();
-        return player.getLookAngle().dot(toAttacker) > 0.25D;
+        if (player.getLookAngle().dot(toAttacker) > 0.25D) {
+            event.setCanceled(true);
+        }
     }
-
-    private CombatEvents() {}
 }
